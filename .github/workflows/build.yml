@@ -15,6 +15,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      IMAGE: patchman:ci
     permissions:
       packages: write
       contents: read
@@ -60,9 +62,9 @@ jobs:
 
     - name: Build image
       uses: docker/build-push-action@v7
-      id: build
       with:
         outputs: type=docker,dest=/tmp/${{ env.IMAGE_NAME }}.tar
+        tags: ${{ env.IMAGE }}
         labels: ${{ steps.meta.outputs.labels }}
         annotations: ${{ steps.meta.outputs.annotations }}
         platforms: ${{ matrix.platform }}
@@ -83,14 +85,12 @@ jobs:
         compose-file: .github/test-mariadb/docker-compose.yml
         down-flags: ${{ env.docker_compose_down_flags }}
       env:
-        IMAGE: "${{ steps.build.outputs.imageid }}"
         IMAGE_PLATFORM: ${{ matrix.platform }}
         PWD: ${{ github.workspace }}/.github/test-mariadb
 
     - name: Print Docker Compose logs for mariadb
       if: always() && (steps.test_mariadb.outcome == 'failure')
       env:
-        IMAGE: "${{ steps.build.outputs.imageid }}"
         IMAGE_PLATFORM: ${{ matrix.platform }}
       run: |
         cd .github/test-mariadb
@@ -104,14 +104,12 @@ jobs:
         compose-file: .github/test-postgres/docker-compose.yml
         down-flags: ${{ env.docker_compose_down_flags }}
       env:
-        IMAGE: "${{ steps.build.outputs.imageid }}"
         IMAGE_PLATFORM: ${{ matrix.platform }}
         PWD: ${{ github.workspace }}/.github/test-postgres
 
     - name: Print Docker Compose logs for postgresql
       if: always() && (steps.test_postgres.outcome == 'failure')
       env:
-        IMAGE: "${{ steps.build.outputs.imageid }}"
         IMAGE_PLATFORM: ${{ matrix.platform }}
       run: |
         cd .github/test-postgres
