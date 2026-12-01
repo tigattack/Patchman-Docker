@@ -43,7 +43,7 @@ services:
       - redis:/data
 
   mariadb:
-    image: mariadb:11.3-jammy
+    image: mariadb:11-noble
     restart: unless-stopped
     healthcheck:
       test:
