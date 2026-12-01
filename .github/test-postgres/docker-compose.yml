@@ -1,6 +1,7 @@
 services:
   server:
     image: "${IMAGE}"
+    pull_policy: never
     platform: "${IMAGE_PLATFORM}"
     command: server
     restart: unless-stopped
@@ -17,6 +18,7 @@ services:
 
   worker:
     image: "${IMAGE}"
+    pull_policy: never
     platform: "${IMAGE_PLATFORM}"
     command: worker
     restart: unless-stopped
@@ -43,7 +45,7 @@ services:
       - redis:/data
 
   postgres:
-    image: postgres:18.3-alpine
+    image: postgres:18-trixie
     restart: unless-stopped
     healthcheck:
       test:
