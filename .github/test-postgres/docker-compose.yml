@@ -45,7 +45,7 @@ services:
       - redis:/data
 
   postgres:
-    image: postgres:18-trixie
+    image: postgres:19-trixie
     restart: unless-stopped
     healthcheck:
       test:
