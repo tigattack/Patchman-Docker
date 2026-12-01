@@ -45,7 +45,7 @@ services:
       - redis:/data
 
   mariadb:
-    image: mariadb:11-noble
+    image: mariadb:12-noble
     restart: unless-stopped
     healthcheck:
       test:
